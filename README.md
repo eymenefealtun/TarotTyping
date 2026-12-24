@@ -41,7 +41,6 @@ Tarot Typing is a typing test application calculates WPM and accuracy, written i
 * [Youtube](https://www.youtube.com/@eymenefealtunn/videos)
 * [Fiverr](https://www.fiverr.com/eymenefealtun?public_mode=true)
 * [Upwork](https://www.upwork.com/freelancers/~012eff1f3b2a153f38)
-* [Buy me a coffee](https://www.buymeacoffee.com/altuneymenefe) 
 
 ## How to contribute?
  1. [Fork](https://github.com/eymenefealtun/TarotType/fork) the repository.
