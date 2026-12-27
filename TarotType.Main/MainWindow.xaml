@@ -150,6 +150,59 @@
                 </ComboBox>
             </StackPanel>
 
+            <Button x:Name="btnSettings"
+                    Width="30"
+                    Height="30"
+                    Margin="0,5,8,0"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Right"
+                    ToolTip="Settings"
+                    AutomationProperties.Name="Settings"
+                    Click="btnSettings_Click"
+                    Style="{StaticResource SettingsButtonTheme}" />
+
+            <Popup x:Name="popupSettings"
+                   PlacementTarget="{Binding ElementName=btnSettings}"
+                   Placement="Bottom"
+                   HorizontalOffset="-270"
+                   StaysOpen="False"
+                   AllowsTransparency="True"
+                   Opened="popupSettings_Opened"
+                   Closed="popupSettings_Closed"
+                   PreviewKeyDown="popupSettings_PreviewKeyDown">
+                <Border Width="300"
+                        Background="#dcdcdc"
+                        CornerRadius="7"
+                        Padding="14,12">
+                    <StackPanel>
+                        <CheckBox x:Name="cBoxSaveLists"
+                                  Content="Save word lists on this computer"
+                                  FontSize="14"
+                                  VerticalContentAlignment="Center"
+                                  Cursor="Hand"
+                                  Click="cBoxSaveLists_Click" />
+
+                        <TextBlock Text="Languages you have used open faster, also without internet. If you turn this off, the saved lists are deleted and every language is downloaded each time you open it."
+                                   TextWrapping="Wrap"
+                                   FontSize="12"
+                                   Foreground="#505050"
+                                   Margin="0,6,0,12" />
+
+                        <DockPanel>
+                            <Button x:Name="btnDeleteLists"
+                                    DockPanel.Dock="Right"
+                                    Content="Delete saved lists"
+                                    ToolTip="Frees the space. A list is downloaded again when you open its language."
+                                    Click="btnDeleteLists_Click"
+                                    Style="{StaticResource DeleteListsButtonTheme}" />
+                            <TextBlock x:Name="tBlockSavedLists"
+                                       FontSize="12"
+                                       VerticalAlignment="Center" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </Popup>
+
 
             <StackPanel VerticalAlignment="Center"
                         HorizontalAlignment="Center">

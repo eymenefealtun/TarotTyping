@@ -1,5 +1,4 @@
-﻿using LexiExtract;
-using System.Windows;
+﻿using System.Windows;
 
 namespace TarotType.Main
 {
@@ -11,7 +10,7 @@ namespace TarotType.Main
         protected override void OnStartup(StartupEventArgs e)
         {
             // Saves the word lists on this computer, so that the next start does not download them again.
-            LexiExtractor.UseCache();
+            SavedLists.Start();
 
             base.OnStartup(e);
         }
