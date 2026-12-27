@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using LexiExtract;
 using System.Windows;
 
 namespace TarotType.Main
@@ -13,5 +8,12 @@ namespace TarotType.Main
     /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            // Saves the word lists on this computer, so that the next start does not download them again.
+            LexiExtractor.UseCache();
+
+            base.OnStartup(e);
+        }
     }
 }

@@ -9,14 +9,14 @@ namespace TarotType.Main
   
     public partial class ResultWindow : Window
     {
-        int _wpm;
         int _numberOfWrongWords;
         int _numberOfTrueWords;
         int _numberOfKeyStrokes;
         int _numberOfTrueKeyStroke;
         int _numberOfFalseKeyStroke;
+        int _numberOfKeptKeyStroke;
 
-        public ResultWindow(int wpm, int numberOfWrongWords, int numberOfTrueWords, int numberOfKeyStrokes, int numberOfTrueKeyStroke, int numberOfFalseKeyStroke)
+        public ResultWindow(int numberOfWrongWords, int numberOfTrueWords, int numberOfKeyStrokes, int numberOfTrueKeyStroke, int numberOfFalseKeyStroke, int numberOfKeptKeyStroke)
         {
 
             InitializeComponent();
@@ -24,12 +24,12 @@ namespace TarotType.Main
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
             Owner = Application.Current.MainWindow;
 
-            _wpm = wpm;
             _numberOfWrongWords = numberOfWrongWords;
             _numberOfTrueWords = numberOfTrueWords;
             _numberOfKeyStrokes = numberOfKeyStrokes;
             _numberOfFalseKeyStroke = numberOfFalseKeyStroke;
             _numberOfTrueKeyStroke = numberOfTrueKeyStroke;
+            _numberOfKeptKeyStroke = numberOfKeptKeyStroke;
 
 
             #region tBlockKeyStrokeResult
@@ -59,12 +59,13 @@ namespace TarotType.Main
             #endregion
 
 
-            int wpmResult = ((_numberOfKeyStrokes / 5) - _numberOfWrongWords) / 1;
+            // Every wrong word costs one word, but the results cannot be less than zero.
+            int wpmResult = Math.Max(0, _numberOfKeptKeyStroke / 5 - _numberOfWrongWords);
 
             tBlockWpmResult.Text = wpmResult + " WPM";
 
-            double accurayResult = 100 * ((double)(((double)_numberOfKeyStrokes) - ((double)_numberOfWrongWords * 5)) / ((double)_numberOfKeyStrokes + (double)_numberOfFalseKeyStroke));
-            tBlockAccuracyResult.Text = String.Format("{0:0.00}", accurayResult) + "%";
+            double accuracyResult = Math.Max(0, 100.0 * (_numberOfKeyStrokes - _numberOfWrongWords * 5) / (_numberOfKeyStrokes + _numberOfFalseKeyStroke));
+            tBlockAccuracyResult.Text = String.Format("{0:0.00}", accuracyResult) + "%";
 
             tBlockFalseWordsResult.Text = _numberOfWrongWords.ToString();
             tBlockTrueWordsResult.Text = _numberOfTrueWords.ToString();
