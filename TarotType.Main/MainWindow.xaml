@@ -80,6 +80,7 @@
                     <ComboBoxItem Content="Italian" />
                     <ComboBoxItem Content="Japanese" />
                     <ComboBoxItem Content="Javanese" />
+                    <ComboBoxItem Content="Kabyle" />
                     <ComboBoxItem Content="Kannada" />
                     <ComboBoxItem Content="Kazakh" />
                     <ComboBoxItem Content="Khmer" />
@@ -103,6 +104,7 @@
                     <ComboBoxItem Content="Myanmar" />
                     <ComboBoxItem Content="Nepali" />
                     <ComboBoxItem Content="Norwegian" />
+                    <ComboBoxItem Content="Occitan" />
                     <ComboBoxItem Content="Odia" />
                     <ComboBoxItem Content="Pashto" />
                     <ComboBoxItem Content="Persian" />
@@ -112,6 +114,7 @@
                     <ComboBoxItem Content="Romanian" />
                     <ComboBoxItem Content="Russian" />
                     <ComboBoxItem Content="Samoan" />
+                    <ComboBoxItem Content="Sanskrit" />
                     <ComboBoxItem Content="ScotsGaelic" />
                     <ComboBoxItem Content="Serbian" />
                     <ComboBoxItem Content="Sesotho" />
@@ -132,7 +135,7 @@
                     <ComboBoxItem Content="Thai" />
                     <ComboBoxItem Content="Turkish" />
                     <ComboBoxItem Content="Turkmen" />
-                    <ComboBoxItem Content="Ukranian" />
+                    <ComboBoxItem Content="Ukrainian" />
                     <ComboBoxItem Content="Urdu" />
                     <ComboBoxItem Content="Uyghur" />
                     <ComboBoxItem Content="Uzbek" />
