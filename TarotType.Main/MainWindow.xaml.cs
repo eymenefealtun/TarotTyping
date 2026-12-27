@@ -213,6 +213,9 @@ namespace TarotType.Main
 
             SetLoading(false);
             RefreshGame();
+
+            if (popupSettings.IsOpen)
+                ShowSavedLists();
         }
 
         private void btnTheme_Click(object sender, RoutedEventArgs e)
@@ -220,10 +223,63 @@ namespace TarotType.Main
             Background = btnTheme.IsChecked == true ? _lightTheme : _darkTheme;
         }
 
+        private void btnSettings_Click(object sender, RoutedEventArgs e)
+        {
+            popupSettings.IsOpen = true;
+        }
+
+        private void popupSettings_Opened(object sender, EventArgs e)
+        {
+            btnSettings.IsHitTestVisible = false; // Otherwise a click on the button would close the settings and open them again.
+            cBoxSaveLists.IsChecked = SavedLists.IsOn;
+            ShowSavedLists();
+            cBoxSaveLists.Focus();
+        }
+
+        private void popupSettings_Closed(object sender, EventArgs e)
+        {
+            btnSettings.IsHitTestVisible = true;
+
+            if (!cBoxLanguages.IsDropDownOpen)
+                tboxWrite.Focus();
+        }
+
+        private void popupSettings_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                e.Handled = true;
+                popupSettings.IsOpen = false;
+            }
+        }
+
+        private void cBoxSaveLists_Click(object sender, RoutedEventArgs e)
+        {
+            SavedLists.Turn(cBoxSaveLists.IsChecked == true);
+            ShowSavedLists();
+        }
+
+        private void btnDeleteLists_Click(object sender, RoutedEventArgs e)
+        {
+            SavedLists.Delete();
+            ShowSavedLists();
+        }
+
+        private void ShowSavedLists()
+        {
+            (int count, long size) = SavedLists.GetSize();
+
+            double megabytes = Math.Ceiling(size / 1048576.0 * 10) / 10; // Rounded up, so that a small list is not shown as 0.0.
+
+            tBlockSavedLists.Text = count == 0 ? "Nothing saved" : $"{count} saved, {megabytes:0.0} MB";
+            btnDeleteLists.IsEnabled = count > 0;
+        }
+
 
         private static async Task<string[]> GetWordsAsync(string language)
         {
             string[] words = await LexiExtractor.GetLanguage(language).GetAllWordsAsync();
+            SavedLists.DeleteIfOff();
             words = words.GetRandomWords(Math.Min(words.Length, _numberOfWordsToKeep));
 
             // A space ends a word, so the ones that have a space in them cannot be typed. The Urdu list has many of these.

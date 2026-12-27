@@ -17,6 +17,7 @@
                 
                 <ResourceDictionary Source="Themes/Buttons/RefreshButtonTheme.xaml" />
                 <ResourceDictionary Source="Themes/Buttons/ContinueButtonTheme.xaml" />
+                <ResourceDictionary Source="Themes/Buttons/SettingsButtonTheme.xaml" />
                 
                 <ResourceDictionary Source="Themes/ToggleButtons/ChangeThemeToggleButtonTheme.xaml" />
                 
